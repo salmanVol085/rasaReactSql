@@ -1,0 +1,7 @@
+/env/.rasa/*
+/env/Lib/*
+/env/__pycache__/*
+/react-rasa/node_modules/*
+.DS_Store
+/env/share/*
+   

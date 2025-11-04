@@ -1,0 +1,59 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - ask_hours
+  - ask_location
+  - ask_contact
+  - match_cricket
+  - get_last_n_leads
+  - store_lead
+
+entities:   
+  - limit
+  - name
+  - email
+  - phone
+ 
+slots:
+  limit:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: limit
+  
+  name:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: name  
+
+  email: 
+    type: text
+    mappings:
+    - type: from_entity
+      entity: email
+
+  phone: 
+    type: text
+    mappings:
+    - type: from_entity
+      entity: phone        
+
+  
+actions:
+  - action_greet
+  - action_goodbye
+  - action_ask_hours
+  - action_ask_location
+  - action_ask_contact
+  - action_match_cricket
+  - action_get_last_n_leads
+  - action_store_lead
+
+
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

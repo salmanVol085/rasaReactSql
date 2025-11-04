@@ -1,0 +1,115 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+
+- intent: ask_hours
+  examples: |
+    - What are your working hours?
+    - When are you open?
+    - What time do you start?
+    - What time do you close?
+
+- intent: ask_location
+  examples: |
+    - Where are you located?
+    - What is your office address?
+    - How do I find you?
+
+- intent: ask_contact
+  examples: |
+    - How can I contact you?
+    - What is your phone number?
+    - Can I have your email address?
+
+- intent: match_cricket
+  examples: |
+    - When is the next cricket match?
+    - Who is playing in the next cricket match?
+    - Where is the next cricket match being held?
+    - What time does the next cricket match start?  
+    - How can I watch the next cricket match?
+
+# for db queries:
+- intent: get_last_n_leads
+  examples: |
+    - show me last [5](limit) leads
+    - fetch last [10](limit) leads
+    - get last [20](limit) leads
+    - show me the last [3](limit) leads
+    - I want the last [2](limit) leads
+    - display last [1](limit) leads
+
+- intent: store_lead
+  examples: |
+    - please save [Rahul Sharma](name), contact [rahul@gmail.com](email), mobile [9876543210](phone), [I’m interested in your marketing packages](text).
+    - record details of [Priya Patel](name) — her email is [priya@gmail.com](email), number [9988776655](phone), [she wants to know about website design pricing](text).
+    - add new lead [Amit Verma](name), phone [9123456789](phone), email [amit.verma@yahoo.com](email), [interested in CRM software solutions](text).
+    - insert customer info [Sneha Kulkarni](name), mail [sneha@outlook.com](email), phone [9812345678](phone), [requesting HR software demo](text).
+    - log client [Ramesh Singh](name), email [ramesh.singh@abc.com](email), number [9999999999](phone), [wants app development service quote](text).
+    - add record for [Ankit Sharma](name), contact [9823012345](phone), email [ankit@xyz.com](email), [needs help with brand promotion](text).
+    - store new entry: [Neha Gupta](name), [neha@gmail.com](email), [9090909090](phone), [wants to buy a subscription plan](text).
+    - create lead [Karan Mehta](name), [karan@businesshub.in](email), [9876501234](phone), [interested in your product catalog](text).
+    - save data for [Ravi Patil](name), phone [9123098765](phone), email [ravi.patil@techmail.com](email), [needs eCommerce website details](text).
+    - capture info for [Simran Kaur](name), [simran@kaurmail.com](email), [9811112233](phone), [wants to schedule a consultation](text).
+ 
+    - register [Megha Jain](name) with email [megha@outlook.com](email), phone [9034567890](phone), [asking for SEO service info](text).
+    - record lead [Deepak Kumar](name), [deepak.kumar@gmail.com](email), [9822001100](phone), [interested in enterprise solutions](text).
+    - add client [Sonia Dey](name), [sonia@deycorp.com](email), [9786543210](phone), [requests website maintenance details](text).
+    - please save info: [Vikram Joshi](name), email [vikram@joshi.in](email), number [9823001122](phone), [wants app design packages](text).
+    - insert lead [Ritu Sharma](name), contact [9877778888](phone), [ritu.sharma@gmail.com](email), [looking to learn more about analytics tools](text).
+    - add to CRM: [Ajay Nair](name), email [ajay.nair@inbox.com](email), [9812345671](phone), [custom software requirement](text).
+    - capture data for [Pooja Mehta](name), mail [pooja.mehta@yahoo.com](email), [9900112233](phone), [wants your plan brochure](text).
+    - record entry: [Arjun Desai](name), phone [9812209812](phone), email [arjun@desaiworks.com](email), [discussion about lead management system](text).
+    - store new record for [Rajesh Kumar](name), [rajesh@workmail.com](email), [9988776644](phone), [interested in automation tools](text).
+    - add [Nisha Patel](name) to database, email [nisha@patelmail.com](email), [9812340088](phone), [wants CRM pricing details](text).
+    - please save info: [Pranali Nikam](name), email [pranali@joshi.in](email), number [9823001185](phone), [wants app design packages](text).
+ 
+    - create new client [Vikrant Bhatt](name), contact [vikrant@bhattcorp.com](email), [9876601122](phone), [interested in your cloud solutions](text).
+    - please log details: [Aarav Joshi](name), [aarav@joshi.in](email), [9833445566](phone), [asking for enterprise software demo](text).
+    - register new contact [Tina Deshmukh](name), mail [tina@deshmukh.com](email), number [9812201122](phone), [needs a call about ERP pricing](text).
+    - add potential lead [Kiran Kumar](name), email [kiran.kumar@xyz.com](email), [9877654321](phone), [looking for marketing automation help](text).
+    - insert new entry [Snehal Shah](name), [snehal@shawmail.com](email), [9000090000](phone), [wants information on digital campaigns](text).
+    - please record [Aditya Rao](name)  [aditya@raocorp.in](email), contact [9023412345](phone), [asking about CRM solutions](text).
+    - save contact [Manisha Verma](name), email [manisha.verma@abc.com](email), [9800456789](phone), [interested in design consultation](text).
+    - record lead details: [Rohit Jain](name), [rohit@jainmail.com](email), [9876781234](phone), [looking for web app pricing](text).
+    - add record of [Anjali Sharma](name), [anjali@sharma.in](email), phone [9123450987](phone), [interested in digital transformation services](text).
+    - log new lead [Nikhil Mehta](name), mail [nikhil@mehta.co](email), [9832109876](phone), [wants to discuss automation products](text).
+ 
+    - capture new entry [Varun Patel](name), email [varun@patel.in](email), [9812341234](phone), [needs help with eCommerce website](text).
+    - register client [Sakshi Agarwal](name), [sakshi@agarwal.in](email), [9822212345](phone), [asking about mobile app packages](text).
+    - add [Amit Tiwari](name), contact [amit@tiwari.com](email), phone [9900110001](phone), [looking for branding services](text).
+    - please save data of [Kavita Desai](name), [kavita@desai.in](email), number [9898989898](phone), [needs SEO consultation](text).
+    - record contact info [Harsh Kumar](name), email [harsh@kumar.in](email), phone [9870011223](phone), [interested in CRM implementation](text).
+    - log [Poonam Singh](name), [poonam@singh.in](email), [9800012345](phone), [asking about social media management services](text).
+    - insert contact [Rahul Patil](name), [rahul.patil@techhub.com](email), phone [9821113344](phone), [looking for automation demo](text).
+    - store information for [Isha Nair](name), [isha@nair.in](email), [9855532100](phone), [interested in web hosting plans](text).
+    - record new customer [Aarohi Sharma](name), [aarohi@sharma.com](email), [9001100110](phone), [wants to know about design packages](text).
+    - add potential client [Rajat Verma](name), [rajat@verma.in](email), [9820098765](phone), [needs digital service quotation](text).

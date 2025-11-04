@@ -1,0 +1,45 @@
+version: "3.1"
+
+rules:
+- rule: say hi when user greets
+  steps:
+  - intent: greet
+  - action: action_greet
+
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+  - intent: goodbye
+  - action: action_goodbye
+
+
+- rule: Respond to FAQs
+  steps:
+  - intent: ask_hours
+  - action: action_ask_hours
+
+- rule: Respond to location query
+  steps:
+  - intent: ask_location
+  - action: action_ask_location
+
+- rule: Respond to contact query
+  steps:
+  - intent: ask_contact
+  - action: action_ask_contact
+
+- rule: Respond to cricket match query
+  steps:
+  - intent: match_cricket
+  - action: action_match_cricket
+
+- rule: last few records 
+  steps:
+  - intent: get_last_n_leads
+  - action: action_get_last_n_leads
+
+- rule: store lead info
+  steps:
+  - intent: store_lead
+  - action: action_store_lead  
+
+
