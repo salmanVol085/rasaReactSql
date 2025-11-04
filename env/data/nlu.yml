@@ -113,3 +113,27 @@ nlu:
     - store information for [Isha Nair](name), [isha@nair.in](email), [9855532100](phone), [interested in web hosting plans](text).
     - record new customer [Aarohi Sharma](name), [aarohi@sharma.com](email), [9001100110](phone), [wants to know about design packages](text).
     - add potential client [Rajat Verma](name), [rajat@verma.in](email), [9820098765](phone), [needs digital service quotation](text).
+
+
+- intent: edit_lead
+  examples: |
+    - update details for [rahul.sharma@gmail.com](email), change phone to [9988776655](phone)
+    - edit record of [neha@outlook.com](email), update name to [Neha Kapoor](name)
+    - modify entry for [amit.verma@workmail.com](email), new phone [9876543210](phone)
+    - update [pooja.mehta@gmail.com](email), set name to [Pooja Reddy](name)
+    - change contact of [vikram@joshi.in](email), update phone number to [9800012345](phone)
+    - edit info for [ramesh.patil@abc.com](email), change name to [Ramesh Patil](name) and phone to [9812233445](phone)
+    - please update [tina@deshmukh.com](email), modify message to [interested in annual plan](text)
+    - modify record linked with [deepak.kumar@gmail.com](email), update name [Deepak Kumar](name)
+    - update client [sonia@deycorp.com](email), change contact number to [9822098877](phone)
+    - change details for [anjali@sharma.in](email), new phone [9811110002](phone)
+    - edit customer [kiran.kumar@xyz.com](email), update message [wants CRM demo scheduling](text)
+    - modify [snehal@shawmail.com](email), update name [Snehal Sinha](name) and phone [9000011223](phone)
+    - please change info for [aarav@joshi.in](email), new number [9833334455](phone)
+    - update entry [manisha.verma@abc.com](email), modify note to [needs product catalog](text)
+    - edit [rohit@jainmail.com](email), change name [Rohit Sinha](name)
+    - update contact for [ishan@techhub.com](email), new phone [9922331100](phone)
+    - modify details of [simran@kaurmail.com](email), update phone [9812223344](phone)
+    - change name of [rajesh@workmail.com](email) to [Rajesh Nair](name)
+    - update record for [pranali@joshi.in](email), phone number now [9823099988](phone)
+    - modify [vikrant@bhattcorp.com](email), update message [interested in business software quote](text)

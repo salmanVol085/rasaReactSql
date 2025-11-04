@@ -9,6 +9,7 @@ intents:
   - match_cricket
   - get_last_n_leads
   - store_lead
+  - edit_lead
 
 entities:   
   - limit
@@ -51,6 +52,7 @@ actions:
   - action_match_cricket
   - action_get_last_n_leads
   - action_store_lead
+  - action_edit_lead
 
 
 

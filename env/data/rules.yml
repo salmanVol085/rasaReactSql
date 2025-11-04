@@ -42,4 +42,7 @@ rules:
   - intent: store_lead
   - action: action_store_lead  
 
-
+- rule: edit lead info
+  steps:
+  - intent: edit_lead
+  - action: action_edit_lead  

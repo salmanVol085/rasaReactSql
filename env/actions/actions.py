@@ -25,7 +25,20 @@ class ActionHelloWorld(Action):
     def run(self, dispatcher: CollectingDispatcher,
             tracker: Tracker,
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        replies = ["Hello World!", "Hi there!", "Greetings!", "Hey!", "Salutations!", "Howdy!", "What's up?", "Yo!", "Hiya!", "Good to see you!", "Hey there!", "Hello!", "Hi!"]
+        replies = [
+            "Hello World!",
+            "Hi there!",
+            "Greetings!",
+            "Hey!",
+            "Howdy!",
+            "What's up?",
+            "Yo!",
+            "Hiya!",
+            "Good to see you!",
+            "Hey there!",
+            "Hello!",
+            "Hi!"
+            ]
 
         dispatcher.utter_message(text=random.choice(replies))
 
@@ -39,7 +52,16 @@ class ActionGoodBye(Action):
     def run(self, dispatcher: CollectingDispatcher,
             tracker: Tracker,
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        replies = ["Goodbye!", "See you later!", "Take care!", "Farewell!", "Bye!", "Catch you later!", "See ya!", "Later!", "Night!", "Peace out!", "I'm off!"]
+        replies = ["Goodbye!",
+                   "See you later!",
+                   "Take care!",
+                   "Farewell!",
+                   "Bye!",
+                   "Catch you later!",
+                   "See ya!",
+                   "Later!",
+                   "Peace out!",
+                   "I'm off!"]
 
         dispatcher.utter_message(text=random.choice(replies))
 
@@ -55,7 +77,9 @@ class ActionAskHours(Action):
     def run(self, dispatcher: CollectingDispatcher,
             tracker: Tracker,
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        replies = ["We are open Monday to Friday, from 9 AM to 6 PM.", "Our working hours are 9 AM to 6 PM, Monday to Friday.", "You can visit us between 9 AM and 6 PM on weekdays.", "We operate from 9 in the morning till 6 in the evening, Monday through Friday."]
+        replies = ["We are open Monday to Friday, from 9 AM to 6 PM.",
+                   "Our working hours are 9 AM to 6 PM, Monday to Friday.",
+                   "You can visit us between 9 AM and 6 PM on weekdays.", "We operate from 9 in the morning till 6 in the evening, Monday through Friday."]
 
         dispatcher.utter_message(text=random.choice(replies))
 
@@ -175,6 +199,113 @@ class ActionStoreLead(Action):
 
         return []       
 
+class ActionEditLeaddd(Action):
+    def name(self):
+        return "action_edit_lead"
+
+    def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: dict):
+        email = tracker.get_slot("email")
+        # name = tracker.get_slot("name")
+        phone = tracker.get_slot("phone")
+
+        # Validate email presence
+        if not email:
+            dispatcher.utter_message(text="Please provide the email of the lead you want to edit.")
+            return []
+
+        print(f"Editing lead: name={name}, email={email}, phone={phone}")
+        
+
+        try:
+            connection = create_connection()
+            cursor = connection.cursor()
+
+            # ✅ FIXED: removed the extra comma before WHERE
+            query = """
+                UPDATE leads 
+                SET phone = %s
+                WHERE email = %s
+            """
+            cursor.execute(query, (name, phone, email))
+            connection.commit()
+
+            if cursor.rowcount > 0:
+                dispatcher.utter_message(text=f"Lead details updated successfully for {email}.")
+            else:
+                dispatcher.utter_message(text=f"No lead found with email {email}.")
+
+        except Exception as e:
+            print(f"Error updating lead: {e}")
+            dispatcher.utter_message(text="An error occurred while updating the lead.")
+        finally:
+            if connection.is_connected():
+                cursor.close()
+                connection.close()
+
+        return []
 
             
+class ActionEditLead(Action):
+    def name(self):
+        return "action_edit_lead"
+
+    def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: dict):
+        email = tracker.get_slot("email")
+        name = tracker.get_slot("name")
+        phone = tracker.get_slot("phone")
+
+        # Validate email presence
+        if not email:
+            dispatcher.utter_message(text="Please provide the email of the lead you want to edit.")
+            return []
+
+        print(f"Editing lead: name={name}, email={email}, phone={phone}")
+
+        try:
+            connection = create_connection()
+            cursor = connection.cursor()
+
+            update_fields = []
+            update_values = []
+
+            # Add only non-empty fields to update
+            if name:
+                update_fields.append("name = %s")
+                update_values.append(name)
+            if phone:
+                update_fields.append("phone = %s")
+                update_values.append(phone)
+
+            # If no fields to update
+            if not update_fields:
+                dispatcher.utter_message(text="No fields provided to update.")
+                return []
+
+            # Final query assembly
+            query = f"""
+                UPDATE leads
+                SET {', '.join(update_fields)}
+                WHERE email = %s
+            """
+
+            # Append email at the end
+            update_values.append(email)
+
+            cursor.execute(query, update_values)
+            connection.commit()
+
+            if cursor.rowcount > 0:
+                dispatcher.utter_message(text=f"Lead details updated successfully for {email}.")
+            else:
+                dispatcher.utter_message(text=f"No lead found with email {email}.")
+
+        except Exception as e:
+            print(f"Error updating lead: {e}")
+            dispatcher.utter_message(text="An error occurred while updating the lead.")
+        finally:
+            if connection.is_connected():
+                cursor.close()
+                connection.close()
+
+        return []
             
